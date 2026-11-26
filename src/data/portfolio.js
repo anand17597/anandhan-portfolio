@@ -7,6 +7,7 @@ export const SITE_META = {
 export const NAV_LINKS = [
   { href: "#about", id: "about", label: "About" },
   { href: "#work", id: "work", label: "Work" },
+  { href: "#demos", id: "demos", label: "Demos" },
   { href: "#skills", id: "skills", label: "Skills" },
   { href: "#contact", id: "contact", label: "Contact" },
 ];
@@ -74,6 +75,79 @@ export const ABOUT = {
   ],
 };
 
+export const DEMO_VIDEOS = [
+  {
+    id: "video-whatsapp-bot",
+    type: "video",
+    title: "WhatsApp Chatbot with n8n & Node.js",
+    subtitle: "Business info, orders, consultations & online payments via chat",
+    projectTag: "WhatsApp Automation",
+    driveId: "1N0WdCyMMAVmaOlVxIpMWx_U19eev-X8i",
+    driveUrl:
+      "https://drive.google.com/file/d/1N0WdCyMMAVmaOlVxIpMWx_U19eev-X8i/view?usp=drive_link",
+    embedUrl:
+      "https://drive.google.com/file/d/1N0WdCyMMAVmaOlVxIpMWx_U19eev-X8i/preview",
+    posterKey: "whatsapp",
+  },
+  {
+    id: "video-yogi-ai",
+    type: "video",
+    title: "Yogi-AI Assistant Demo",
+    subtitle: "Multilingual AI task & voice assistant in Workfast.ai",
+    projectTag: "AI Assistant",
+    driveId: "1K_GRK5x16CG_qHAzcJuQbZ3TPKXmYhYa",
+    driveUrl:
+      "https://drive.google.com/file/d/1K_GRK5x16CG_qHAzcJuQbZ3TPKXmYhYa/view?usp=drive_link",
+    embedUrl:
+      "https://drive.google.com/file/d/1K_GRK5x16CG_qHAzcJuQbZ3TPKXmYhYa/preview",
+    posterKey: "yogi",
+  },
+  {
+    id: "video-workfast",
+    type: "video",
+    title: "Workfast.ai Platform Walkthrough",
+    subtitle: "Phone, email & Google sign-in and workspace workflows",
+    projectTag: "SaaS Platform",
+    driveId: "1dW3Jc0L_LRsqS9iSSpZHzKXdCOthKhYg",
+    driveUrl:
+      "https://drive.google.com/file/d/1dW3Jc0L_LRsqS9iSSpZHzKXdCOthKhYg/view?usp=drive_link",
+    embedUrl:
+      "https://drive.google.com/file/d/1dW3Jc0L_LRsqS9iSSpZHzKXdCOthKhYg/preview",
+    posterKey: "workfast",
+  },
+];
+
+export const WORKFLOW_IMAGES = [
+  {
+    id: "image-srishas-chatbot",
+    type: "image",
+    title: "Srishas Naturals – WhatsApp Chatbot Flow",
+    subtitle:
+      "n8n webhook handling voice, image & text with Gemini, Google Sheets & email alerts",
+    projectTag: "n8n Workflow",
+    driveId: "1nBCMLbBUN7Xg5aMoxn3Ig4ezaCsTvXr2",
+    driveUrl:
+      "https://drive.google.com/file/d/1nBCMLbBUN7Xg5aMoxn3Ig4ezaCsTvXr2/view?usp=sharing",
+    imageKey: "screen1",
+    alt: "n8n workflow diagram for Srishas Naturals WhatsApp Chatbot integrating Gemini, Google Sheets, and email alerts",
+  },
+  {
+    id: "image-yogi-router",
+    type: "image",
+    title: "Yogi-AI v1 – Multi-Agent Main Router",
+    subtitle:
+      "n8n intent router dispatching Reception, Sales, Task Creation, Alerts & Workspace queries",
+    projectTag: "n8n Architecture",
+    driveId: "1ca5a5jtDUj6K8t29KjRueVOvYvL-Yz6S",
+    driveUrl:
+      "https://drive.google.com/file/d/1ca5a5jtDUj6K8t29KjRueVOvYvL-Yz6S/view?usp=sharing",
+    imageKey: "screen2",
+    alt: "n8n Main Router workflow for Yogi-AI v1 routing to Sales, Reception, Task, Alert, and Workspace agents",
+  },
+];
+
+export const ALL_MEDIA_ITEMS = [...DEMO_VIDEOS, ...WORKFLOW_IMAGES];
+
 export const EXPERIENCE = {
   company: "Pepul Tech Private Limited",
   period: "Jul 2022 – Present",
@@ -83,6 +157,9 @@ export const EXPERIENCE = {
       title: "Reception Agent and Sales Agent",
       category: "ai",
       categoryLabel: "Voice & WhatsApp AI",
+      mediaLinks: [
+        { id: "image-yogi-router", label: "View router workflow", kind: "image" },
+      ],
       bullets: [
         "Built the backend and web frontend for an agent that users “hire”, give a knowledge base and assign a phone number.",
         "Choosing a number automatically sets up a voice call agent and a WhatsApp chatbot from that knowledge base.",
@@ -103,6 +180,14 @@ export const EXPERIENCE = {
       title: "WhatsApp chatbots for small businesses",
       category: "ai",
       categoryLabel: "WhatsApp Automation",
+      mediaLinks: [
+        { id: "video-whatsapp-bot", label: "Watch demo video", kind: "video" },
+        {
+          id: "image-srishas-chatbot",
+          label: "View n8n workflow",
+          kind: "image",
+        },
+      ],
       bullets: [
         "Built chatbots with n8n and Node.js for several small businesses, so customers can chat with an AI directly on WhatsApp.",
         "Customers get business details and pricing, book appointments, schedule consultations and pay online without leaving the chat.",
@@ -121,6 +206,10 @@ export const EXPERIENCE = {
       title: "Yogi-AI for Workfast.ai",
       category: "ai",
       categoryLabel: "AI Assistant",
+      mediaLinks: [
+        { id: "video-yogi-ai", label: "Watch Yogi-AI demo", kind: "video" },
+        { id: "image-yogi-router", label: "View router workflow", kind: "image" },
+      ],
       bullets: [
         "Owned the whole backend for the mobile and web apps, plus the frontend integration.",
         "Connected AI agents to the backend through n8n webhooks to power a WhatsApp chatbot and voice call agents on Retell.",
@@ -132,6 +221,9 @@ export const EXPERIENCE = {
       title: "Workfast.ai",
       category: "fullstack",
       categoryLabel: "SaaS Platform",
+      mediaLinks: [
+        { id: "video-workfast", label: "Watch Workfast demo", kind: "video" },
+      ],
       bullets: [
         "Worked on a work platform with Chat, Channels, Docs, Tasks, Projects, Alerts, Leave and People.",
         "Built frontend and backend for Channels, Docs and Onboarding, with APIs for both mobile and web.",

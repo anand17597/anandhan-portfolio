@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useMediaViewer } from "./MediaContext";
 
 const FILTERS = [
   { id: "all", label: "All projects" },
@@ -9,10 +10,12 @@ const FILTERS = [
 ];
 
 /**
- * Filterable experience and project showcase with featured architecture flow.
+ * Filterable experience and project showcase with featured architecture flow
+ * and direct demo/workflow modal triggers.
  */
 export default function WorkShowcase({ experience }) {
   const [filter, setFilter] = useState("all");
+  const { openMedia } = useMediaViewer();
 
   const visibleProjects =
     filter === "all"
@@ -121,6 +124,55 @@ export default function WorkShowcase({ experience }) {
                   </div>
                 ) : null}
               </div>
+
+              {project.mediaLinks?.length ? (
+                <div className="proj-media-links">
+                  {project.mediaLinks.map((media) => (
+                    <button
+                      key={media.id}
+                      type="button"
+                      className="proj-media-btn"
+                      onClick={() => openMedia(media.id)}
+                    >
+                      {media.kind === "video" ? (
+                        <svg
+                          width="13"
+                          height="13"
+                          viewBox="0 0 24 24"
+                          fill="currentColor"
+                          aria-hidden="true"
+                        >
+                          <path d="M8 5.14v14l11-7-11-7z" />
+                        </svg>
+                      ) : (
+                        <svg
+                          width="13"
+                          height="13"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <rect
+                            width="18"
+                            height="18"
+                            x="3"
+                            y="3"
+                            rx="2"
+                            ry="2"
+                          />
+                          <circle cx="9" cy="9" r="2" />
+                          <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+                        </svg>
+                      )}
+                      <span>{media.label}</span>
+                    </button>
+                  ))}
+                </div>
+              ) : null}
 
               <ul className="tags">
                 {project.tags.map((tag) => (

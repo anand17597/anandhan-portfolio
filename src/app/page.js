@@ -2,6 +2,9 @@ import Image from "next/image";
 import portraitImg from "@/assets/portrait.jpg";
 import ChatPreview from "@/components/ChatPreview";
 import CopyButton from "@/components/CopyButton";
+import DemosSection from "@/components/DemosSection";
+import { MediaProvider } from "@/components/MediaContext";
+import MediaModal from "@/components/MediaModal";
 import Navbar from "@/components/Navbar";
 import { SkillIcon } from "@/components/SkillIcon";
 import WorkShowcase from "@/components/WorkShowcase";
@@ -17,7 +20,7 @@ import {
 
 export default function Home() {
   return (
-    <>
+    <MediaProvider>
       <Navbar brandName={HERO.name} links={NAV_LINKS} />
 
       <header className="hero" id="top">
@@ -147,10 +150,20 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="demos">
+          <div className="wrap row">
+            <div className="section-aside">
+              <span className="section-index">03 / Demos</span>
+              <h2>Demos &amp; Workflows</h2>
+            </div>
+            <DemosSection />
+          </div>
+        </section>
+
         <section id="skills">
           <div className="wrap row">
             <div className="section-aside">
-              <span className="section-index">03 / Stack</span>
+              <span className="section-index">04 / Stack</span>
               <h2>Skills</h2>
             </div>
             <div className="sgrid">
@@ -179,7 +192,7 @@ export default function Home() {
         <section id="contact">
           <div className="wrap row">
             <div className="section-aside">
-              <span className="section-index">04 / Connect</span>
+              <span className="section-index">05 / Connect</span>
               <h2>Contact</h2>
             </div>
             <div className="contact">
@@ -231,6 +244,8 @@ export default function Home() {
           </a>
         </div>
       </footer>
-    </>
+
+      <MediaModal />
+    </MediaProvider>
   );
 }
